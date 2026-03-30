@@ -1,0 +1,138 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+body {
+  background-color: #f4f4f4;
+  font-family: "Barlow Semi Condensed";
+  font-weight: 500;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.container {
+  width: 90%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 20px;
+}
+.card {
+  padding: 20px;
+  border: 1px solid rgb(207, 204, 204);
+  border-radius: 8px;
+  box-shadow: 1px 2px 5px rgba(25, 25, 25, 0.299);
+}
+.card h3 {
+  margin: 20px 0;
+  line-height: 1.3;
+  color: white;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+.card :last-child {
+  color: rgba(234, 230, 230, 0.849);
+  line-height: 1.4;
+}
+.card header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header img {
+  width: 34px;
+  height: 34px;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+.bio :first-child {
+  color: white;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.bio :last-child {
+  color: white;
+  font-size: 0.6rem;
+  letter-spacing: 0.9px;
+  line-height: 1.5;
+}
+.container .card:first-child {
+  background-color: hsl(263, 55%, 52%);
+  grid-column: span 2;
+  position: relative;
+  z-index: 1;
+}
+.container .card:first-child::before {
+  content: "";
+  background-image: url(images/bg-pattern-quotation.svg);
+  width: 100px;
+  height: 100px;
+  position: absolute;
+  z-index: -1;
+  top: 10px;
+  right: 20px;
+}
+.container .card:nth-child(2) {
+  background-color: hsl(217, 19%, 35%);
+}
+.container .card:nth-child(3) .bio p,
+.container .card:nth-child(3) h3,
+.container .card:nth-child(3) p {
+  color: black;
+}
+.container .card:nth-child(4) {
+  background-color: hsl(219, 29%, 14%);
+  grid-column: span 2;
+}
+.container .card:last-child {
+  background-color: white;
+  grid-area: 1 / 4 / 2 / 5;
+  grid-row: 1 / 3;
+}
+.container .card:last-child .bio p,
+.container .card:last-child h3,
+.container .card:last-child p {
+  color: black;
+}
+
+.attribution {
+  font-size: 11px;
+  text-align: center;
+  margin-top: 60px;
+}
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+@media (max-width: 768px) {
+  body {
+    display: block; /* Turns off the desktop flex centering */
+    padding: 20px;
+  }
+
+  .container {
+    grid-template-columns: 1fr; /* 1 Column */
+    width: 100%;
+  }
+
+  /* THE GREAT RESET 👇: Force ALL cards into column 1 and auto-stack the rows */
+  .container .card:first-child,
+  .container .card:nth-child(2),
+  .container .card:nth-child(3),
+  .container .card:nth-child(4),
+  .container .card:last-child {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  /* Keep your quote mark remover! */
+  .container .card:first-child::before {
+    display: none;
+  }
+}
